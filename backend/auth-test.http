@@ -1,0 +1,68 @@
+# Run this file from top to bottom once (REST Client).
+# Register creates the user. The next request expects 409.
+# Login saves the token used by /me and logout.
+
+### Register
+# @name register
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "user@example.com",
+  "password": "secret1",
+  "phone": "9876543210"
+}
+
+### Duplicate register (409)
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "user@example.com",
+  "password": "secret1",
+  "phone": "9876543210"
+}
+
+### Login
+# @name login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "secret1"
+}
+
+### Wrong password (401)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "wrong-password"
+}
+
+### Current user
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Logout
+# @name logout
+POST http://localhost:8080/api/auth/logout
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Current user after logout (401)
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Admin login
+# @name adminLogin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@skynars.com",
+  "password": "Admin@12345"
+}

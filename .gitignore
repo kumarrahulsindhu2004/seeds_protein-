@@ -1,0 +1,24 @@
+# Dependencies & builds
+frontend/node_modules/
+frontend/dist/
+backend/target/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local uploads (keep folder)
+backend/public/uploads/*
+!backend/public/uploads/.gitkeep

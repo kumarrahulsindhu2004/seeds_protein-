@@ -1,0 +1,288 @@
+.sk-products-page {
+  background: var(--sk-bg);
+  padding: 3.5rem 0 6rem;
+}
+
+.sk-products-container {
+  width: min(1200px, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.sk-products-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-products-search {
+  display: flex;
+  align-items: stretch;
+  order: 3;
+  flex: 1 1 26rem;
+  min-width: 20rem;
+  max-width: 32rem;
+}
+
+.sk-products-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  order: 1;
+  flex: 1 1 auto;
+}
+
+.sk-products-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  order: 2;
+  flex: 0 0 auto;
+}
+
+.sk-products-category {
+  display: none;
+}
+
+.sk-products-chip {
+  appearance: none;
+  border: 1px solid var(--sk-border);
+  background: var(--sk-surface);
+  color: var(--sk-text);
+  border-radius: 999px;
+  padding: 0.56rem 1.125rem;
+  font-family: var(--sk-font);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.sk-products-chip:hover {
+  border-color: var(--sk-green);
+  color: var(--sk-green);
+  background: var(--sk-green-soft);
+}
+
+.sk-products-chip.is-active {
+  background: var(--sk-green);
+  border-color: var(--sk-green);
+  color: #fff;
+}
+
+.sk-products-chip.is-active:hover {
+  background: var(--sk-green-dark);
+  border-color: var(--sk-green-dark);
+  color: #fff;
+}
+
+.sk-products-sort {
+  flex: 0 0 auto;
+  min-width: 9.5rem;
+}
+
+.sk-products-sort select,
+.sk-products-chip-select {
+  display: block;
+  width: 100%;
+  height: 50px;
+  border: 1px solid var(--sk-border);
+  border-radius: 12px;
+  background: var(--sk-surface);
+  color: var(--sk-text);
+  padding: 0 0.9rem;
+  font-family: var(--sk-font);
+  font-size: 0.95rem;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sk-products-sort select:hover,
+.sk-products-sort select:focus,
+.sk-products-sort select:focus-visible,
+.sk-products-sort select:active,
+.sk-products-chip-select:hover,
+.sk-products-chip-select:focus,
+.sk-products-chip-select:focus-visible,
+.sk-products-chip-select:active {
+  border-color: var(--sk-green);
+  background: var(--sk-surface);
+  color: var(--sk-text);
+  outline: none;
+  box-shadow: none;
+}
+
+.sk-products-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 50px;
+  border: 1px solid var(--sk-border);
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+  background: var(--sk-surface);
+  color: var(--sk-text);
+  padding: 0 1.1rem;
+  font-family: var(--sk-font);
+  font-size: 1rem;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sk-products-search input::placeholder {
+  color: var(--sk-muted);
+}
+
+.sk-products-search input:hover,
+.sk-products-search input:focus,
+.sk-products-search input:focus-visible,
+.sk-products-search input:active {
+  border-color: var(--sk-green);
+  background: var(--sk-surface);
+  color: var(--sk-text);
+  outline: none;
+  box-shadow: none;
+}
+
+.sk-products-search button {
+  height: 50px;
+  border: 1px solid var(--sk-green);
+  border-radius: 0 12px 12px 0;
+  background: var(--sk-green);
+  color: #fff;
+  padding: 0 1.35rem;
+  font-family: var(--sk-font);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sk-products-search button:hover,
+.sk-products-search button:focus,
+.sk-products-search button:focus-visible,
+.sk-products-search button:active {
+  background: var(--sk-green-dark);
+  border-color: var(--sk-green-dark);
+  color: #fff;
+  outline: none;
+  box-shadow: none;
+}
+
+.sk-products-chip:focus-visible {
+  outline: 3px solid var(--sk-green);
+  outline-offset: 2px;
+}
+
+.sk-products-count,
+.sk-products-status {
+  margin: 0 0 1.25rem;
+  color: var(--sk-muted);
+  font-size: 0.95rem;
+}
+
+.sk-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.sk-products-page .sk-product-card {
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .sk-products-page {
+    padding: 1.5rem 0 4rem;
+  }
+
+  .sk-products-container {
+    width: min(1200px, calc(100% - 1.5rem));
+  }
+
+  .sk-products-toolbar {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.85rem;
+    overflow: visible;
+  }
+
+  .sk-products-search {
+    order: 1;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .sk-products-chips {
+    display: none;
+  }
+
+  .sk-products-filters {
+    order: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .sk-products-category,
+  .sk-products-sort {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .sk-products-chip-select,
+  .sk-products-sort select {
+    height: 46px;
+    border-radius: 999px;
+    padding: 0 1rem;
+    font-weight: 600;
+    background: var(--sk-surface);
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2328583b' d='M1.1 1.2 6 6.1l4.9-4.9 1.1 1.1L6 8.3.0 2.3z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 12px 8px;
+    padding-right: 2.2rem;
+  }
+
+  .sk-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .sk-products-page .sk-product-desc {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .sk-products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-products-chip,
+  .sk-products-search button {
+    transition: none;
+  }
+}

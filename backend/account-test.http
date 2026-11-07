@@ -1,0 +1,118 @@
+# Run after the backend is up. Login first, then profile and addresses.
+
+### Login
+# @name login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "address.tester@example.com",
+  "password": "secret1"
+}
+
+### Get profile
+GET http://localhost:8080/api/account/profile
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Update profile (name + phone; email cannot change)
+PUT http://localhost:8080/api/account/profile
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": "Rahul Sindhu",
+  "phone": "9876543210"
+}
+
+### Invalid profile (400)
+PUT http://localhost:8080/api/account/profile
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": " "
+}
+
+### Create address
+# @name createAddress
+POST http://localhost:8080/api/account/addresses
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "fullName": "Rahul Sindhu",
+  "phone": "9876543210",
+  "addressLine1": "12 MG Road",
+  "addressLine2": "Near City Mall",
+  "city": "Indore",
+  "state": "Madhya Pradesh",
+  "pincode": "452001",
+  "landmark": "Opposite bank",
+  "isDefault": true
+}
+
+### Create second address
+# @name createAddress2
+POST http://localhost:8080/api/account/addresses
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "fullName": "Rahul Sindhu",
+  "phone": "9876543210",
+  "addressLine1": "45 Ring Road",
+  "city": "Bhopal",
+  "state": "Madhya Pradesh",
+  "pincode": "462001",
+  "isDefault": false
+}
+
+### Invalid address pincode (400)
+POST http://localhost:8080/api/account/addresses
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "fullName": "Rahul",
+  "phone": "9876543210",
+  "addressLine1": "12 MG Road",
+  "city": "Indore",
+  "state": "Madhya Pradesh",
+  "pincode": "12"
+}
+
+### List addresses
+GET http://localhost:8080/api/account/addresses
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Get address
+GET http://localhost:8080/api/account/addresses/{{createAddress.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Update address and make default
+PUT http://localhost:8080/api/account/addresses/{{createAddress2.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "fullName": "Rahul Sindhu",
+  "phone": "9876543210",
+  "addressLine1": "45 Ring Road",
+  "addressLine2": "Sector B",
+  "city": "Bhopal",
+  "state": "Madhya Pradesh",
+  "pincode": "462001",
+  "landmark": "Metro station",
+  "isDefault": true
+}
+
+### Delete address
+DELETE http://localhost:8080/api/account/addresses/{{createAddress.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Missing address (404)
+GET http://localhost:8080/api/account/addresses/99999
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Unauthorized without token (401)
+GET http://localhost:8080/api/account/addresses

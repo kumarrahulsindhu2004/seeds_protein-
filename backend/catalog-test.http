@@ -1,0 +1,193 @@
+# Run from top to bottom. Admin login must succeed before the admin requests.
+# Public requests do not send a token.
+
+### Admin login
+# @name adminLogin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@skynars.com",
+  "password": "Admin@12345"
+}
+
+### Public categories
+GET http://localhost:8080/api/categories
+
+### Public products
+GET http://localhost:8080/api/products
+
+### Public products filtered and sorted by lowest price
+GET http://localhost:8080/api/products?category=1&search=seed&sort=price_asc
+
+### Public products sorted by name
+GET http://localhost:8080/api/products?sort=name_desc
+
+### Public product
+GET http://localhost:8080/api/products/1
+
+### Missing product (404)
+GET http://localhost:8080/api/products/99999
+
+### Admin categories
+GET http://localhost:8080/api/admin/categories
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+
+### Create category
+# @name createCategory
+POST http://localhost:8080/api/admin/categories
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": "Snacks",
+  "description": "Savory snacks"
+}
+
+### Duplicate category (409)
+POST http://localhost:8080/api/admin/categories
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": "snacks",
+  "description": "Duplicate"
+}
+
+### Invalid category (400)
+POST http://localhost:8080/api/admin/categories
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": " "
+}
+
+### Update category
+PUT http://localhost:8080/api/admin/categories/{{createCategory.response.body.$.id}}
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": "Snacks",
+  "description": "Savory and sweet snacks"
+}
+
+### Admin products, including hidden
+GET http://localhost:8080/api/admin/products
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+
+### Create product
+# @name createProduct
+POST http://localhost:8080/api/admin/products
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": "Trail Mix",
+  "description": "Seeds and nuts",
+  "categoryId": {{createCategory.response.body.$.id}},
+  "variants": [
+    { "weightLabel": "250g", "price": 199.00, "stock": 15 },
+    { "weightLabel": "500g", "price": 349.00, "stock": 8 }
+  ]
+}
+
+### Invalid product (400)
+POST http://localhost:8080/api/admin/products
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "categoryId": 1,
+  "variants": [
+    { "weightLabel": "", "price": -1, "stock": -5 }
+  ]
+}
+
+### Update product
+# @name updateProduct
+PUT http://localhost:8080/api/admin/products/{{createProduct.response.body.$.id}}
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": "Trail Mix Deluxe",
+  "description": "Seeds, nuts, and fruit",
+  "categoryId": {{createCategory.response.body.$.id}},
+  "active": true,
+  "variants": [
+    {
+      "id": {{createProduct.response.body.$.variants[0].id}},
+      "weightLabel": "250g",
+      "price": 210.00,
+      "stock": 12
+    }
+  ]
+}
+
+### Hide product
+# @name hideProduct
+PATCH http://localhost:8080/api/admin/products/{{createProduct.response.body.$.id}}/active
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+
+### Hidden product is not public (404)
+GET http://localhost:8080/api/products/{{createProduct.response.body.$.id}}
+
+### Show product again
+PATCH http://localhost:8080/api/admin/products/{{createProduct.response.body.$.id}}/active
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+
+### Add variant
+# @name addVariant
+POST http://localhost:8080/api/admin/products/{{createProduct.response.body.$.id}}/variants
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "weightLabel": "1kg",
+  "price": 599.00,
+  "stock": 4
+}
+
+### Update variant
+PUT http://localhost:8080/api/admin/variants/{{addVariant.response.body.$.id}}
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "weightLabel": "1kg",
+  "price": 579.00,
+  "stock": 0
+}
+
+### Delete variant
+DELETE http://localhost:8080/api/admin/variants/{{addVariant.response.body.$.id}}
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+
+### Upload image
+# @name uploadImage
+POST http://localhost:8080/api/admin/uploads
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+Content-Type: multipart/form-data; boundary=CatalogBoundary
+
+--CatalogBoundary
+Content-Disposition: form-data; name="file"; filename="catalog-pixel.png"
+Content-Type: image/png
+
+< ./catalog-pixel.png
+
+--CatalogBoundary--
+
+### Reject a non-image upload (400)
+POST http://localhost:8080/api/admin/uploads
+Authorization: Bearer {{adminLogin.response.body.$.token}}
+Content-Type: multipart/form-data; boundary=CatalogBoundary
+
+--CatalogBoundary
+Content-Disposition: form-data; name="file"; filename="notes.txt"
+Content-Type: text/plain
+
+hello
+--CatalogBoundary--
