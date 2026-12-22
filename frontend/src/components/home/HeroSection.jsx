@@ -35,7 +35,7 @@ function HeroSection() {
               <img
                 className="sk-hero-banner"
                 src="/Hero_Img.png"
-                alt="Seedora seeds and protein bars"
+                alt="Intellimart seeds and protein bars"
               />
             </div>
           </div>

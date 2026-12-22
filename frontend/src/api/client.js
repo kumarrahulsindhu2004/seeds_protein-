@@ -1,5 +1,5 @@
 const API_BASE = import.meta.env.VITE_API_URL || '';
-const TOKEN_KEY = 'seedora_token';
+const TOKEN_KEY = 'intellimart_token';
 
 export function resolveMediaUrl(path) {
   if (!path) {

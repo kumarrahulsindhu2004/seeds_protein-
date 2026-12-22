@@ -20,7 +20,7 @@ function Login() {
   const [loading, setLoading] = useState(false);
 
   const title = useMemo(
-    () => (mode === 'register' ? 'Create your Seedora account' : 'Welcome back to Seedora'),
+    () => (mode === 'register' ? 'Create your Intellimart account' : 'Welcome back to Intellimart'),
     [mode],
   );
 
@@ -62,7 +62,7 @@ function Login() {
           <div className="col-md-6 col-lg-5">
             <div className="card border-0 shadow-sm" style={{ borderRadius: '1rem' }}>
               <div className="card-body p-4 p-md-5">
-                <p className="sk-eyebrow mb-2">Seedora</p>
+                <p className="sk-eyebrow mb-2">Intellimart</p>
                 <h1 className="h3 mb-2">{title}</h1>
                 <p className="text-muted mb-4">
                   Seeds and protein bars for everyday nutrition.

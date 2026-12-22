@@ -28,7 +28,7 @@ function WhyChooseUs() {
         <header className="sk-section-header text-center mx-auto">
           <p className="sk-eyebrow mb-0">Our promise</p>
           <h2 id="why-heading" className="sk-section-title">
-            Why Choose Seedora?
+            Why Choose Intellimart?
           </h2>
           <p className="sk-section-subtitle mx-auto">
             A simple approach to everyday food choices.

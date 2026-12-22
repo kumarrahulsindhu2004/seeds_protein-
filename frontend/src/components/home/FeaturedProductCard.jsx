@@ -33,7 +33,7 @@ function FeaturedProductCard({ product }) {
   return (
     <article className="sk-featured-card">
       <div className="sk-featured-media">
-        <span className="sk-featured-badge">{product.categoryName || 'Seedora'}</span>
+        <span className="sk-featured-badge">{product.categoryName || 'Intellimart'}</span>
         <button
           type="button"
           className="sk-featured-wish"
@@ -49,7 +49,7 @@ function FeaturedProductCard({ product }) {
             <img src={product.imageUrl} alt={product.name} loading="lazy" />
           ) : (
             <div className={`sk-pack sk-pack-${pack.tone}`} role="img" aria-label={`${product.name} packaging`}>
-              <span className="sk-pack-brand">Seedora</span>
+              <span className="sk-pack-brand">Intellimart</span>
               <span className="sk-pack-icon" aria-hidden="true">
                 <i className={`bi ${pack.icon}`} />
               </span>

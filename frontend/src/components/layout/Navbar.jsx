@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAiChat } from '../../context/AiChatContext';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 
@@ -15,6 +16,7 @@ function Navbar() {
   const [profileOpen, setProfileOpen] = useState(false);
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const { itemCount } = useCart();
+  const { open: chatOpen, toggleChat } = useAiChat();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -96,7 +98,7 @@ function Navbar() {
     <header className="sk-navbar">
       <div className="sk-header-inner">
         <Link className="sk-brand" to="/" onClick={closeMenu}>
-          <span className="sk-brand-mark">Seedora</span>
+          <span className="sk-brand-mark">Intellimart</span>
           <span className="sk-brand-tag">Seeds &amp; Protein Bars</span>
         </Link>
 
@@ -114,6 +116,15 @@ function Navbar() {
         </nav>
 
         <div className="sk-nav-actions">
+          <button
+            type="button"
+            className={`sk-icon-btn sk-ai-btn${chatOpen ? ' is-active' : ''}`}
+            aria-label={chatOpen ? 'Close AI assistant' : 'Open AI assistant'}
+            aria-pressed={chatOpen}
+            onClick={toggleChat}
+          >
+            <i className="bi bi-asterisk" aria-hidden="true" />
+          </button>
           <Link className="sk-icon-btn" to="/user/cart" aria-label={`Cart, ${itemCount} items`}>
             <i className="bi bi-bag" aria-hidden="true" />
             {itemCount > 0 ? <span className="sk-cart-badge">{itemCount}</span> : null}
@@ -148,6 +159,18 @@ function Navbar() {
         </div>
 
         <div className="sk-nav-mobile-tools">
+          <button
+            type="button"
+            className={`sk-icon-btn sk-ai-btn${chatOpen ? ' is-active' : ''}`}
+            aria-label={chatOpen ? 'Close AI assistant' : 'Open AI assistant'}
+            aria-pressed={chatOpen}
+            onClick={() => {
+              setMenuOpen(false);
+              toggleChat();
+            }}
+          >
+            <i className="bi bi-asterisk" aria-hidden="true" />
+          </button>
           <Link className="sk-icon-btn" to="/user/cart" aria-label={`Cart, ${itemCount} items`} onClick={closeMenu}>
             <i className="bi bi-bag" aria-hidden="true" />
             {itemCount > 0 ? <span className="sk-cart-badge">{itemCount}</span> : null}

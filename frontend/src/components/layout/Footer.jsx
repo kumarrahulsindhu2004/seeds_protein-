@@ -40,7 +40,7 @@ function Footer() {
       <div className="sk-container">
         <div className="row g-4">
           <div className="col-md-4 col-lg-3">
-            <div className="sk-footer-brand">Seedora</div>
+            <div className="sk-footer-brand">Intellimart</div>
             <p className="sk-footer-tag">Seeds &amp; Protein Bars</p>
             <p>
               Premium seeds and protein bars crafted for everyday energy and better nutrition.
@@ -81,7 +81,7 @@ function Footer() {
         </div>
 
         <div className="sk-footer-bottom d-flex flex-column flex-sm-row justify-content-between gap-2">
-          <span>© 2026 Seedora. All rights reserved.</span>
+          <span>© 2026 Intellimart. All rights reserved.</span>
           <span>COD available · Local delivery</span>
         </div>
       </div>

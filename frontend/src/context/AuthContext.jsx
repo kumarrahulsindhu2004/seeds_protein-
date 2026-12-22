@@ -2,8 +2,8 @@ import { createContext, useContext, useMemo, useState } from 'react';
 import { loginRequest, logoutRequest } from '../api/client';
 
 const AuthContext = createContext(null);
-const TOKEN_KEY = 'seedora_token';
-const USER_KEY = 'seedora_user';
+const TOKEN_KEY = 'intellimart_token';
+const USER_KEY = 'intellimart_user';
 
 function readStoredUser() {
   try {

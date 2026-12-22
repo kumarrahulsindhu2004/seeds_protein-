@@ -71,7 +71,7 @@ function AdminLayout() {
       >
         <div className="admin-brand">
           <div className="admin-brand-copy">
-            <strong>Seedora</strong>
+            <strong>Intellimart</strong>
             <span>Admin Control Panel</span>
           </div>
           <button

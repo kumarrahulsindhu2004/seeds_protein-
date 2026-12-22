@@ -70,13 +70,13 @@ function Newsletter() {
 
           <div className="sk-newsletter-grid">
             <div className="sk-newsletter-copy-col">
-              <p className="sk-newsletter-label">Seedora community</p>
+              <p className="sk-newsletter-label">Intellimart community</p>
               <h2 id="newsletter-heading" className="sk-newsletter-title">
                 A little goodness,
                 <span>straight to your inbox.</span>
               </h2>
               <p className="sk-newsletter-copy">
-                Discover new products, everyday nutrition ideas and exclusive updates from Seedora.
+                Discover new products, everyday nutrition ideas and exclusive updates from Intellimart.
               </p>
               <p className="sk-newsletter-pillars">
                 Good food · Better habits · Everyday wellness
@@ -84,7 +84,7 @@ function Newsletter() {
             </div>
 
             <div className="sk-newsletter-panel">
-              <h3 className="sk-newsletter-panel-title">Stay connected with Seedora</h3>
+              <h3 className="sk-newsletter-panel-title">Stay connected with Intellimart</h3>
               <p className="sk-newsletter-panel-copy">
                 Be the first to hear about new arrivals and special updates.
               </p>
