@@ -10,8 +10,8 @@ const details = [
   {
     icon: 'bi-telephone',
     label: 'Phone',
-    value: '+91 98765 43210',
-    href: 'tel:+919876543210',
+    value: '+91 97802 28278',
+    href: 'tel:+919780228278',
   },
   {
     icon: 'bi-clock',
@@ -39,7 +39,7 @@ function Contact() {
                 <a className="btn btn-sk-primary" href="mailto:support@intellimart.com">
                   Email us
                 </a>
-                <a className="btn btn-sk-outline" href="tel:+919876543210">
+                <a className="btn btn-sk-outline" href="tel:+919780228278">
                   Call us
                 </a>
               </div>
